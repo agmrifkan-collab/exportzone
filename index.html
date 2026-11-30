@@ -1281,6 +1281,7 @@ a.fact:hover{border-color:#77797f}
  <div class="ez-seg ez-mode" role="radiogroup" aria-label="お客様の種類"><label><input type="radio" name="ctype" value="個人" checked><span>👤 個人のお客様</span></label><label><input type="radio" name="ctype" value="法人"><span>🏢 法人のお客様</span></label></div>
 
  <div data-for="法人" hidden>
+  <p style="margin:2px 0 14px;font-size:14px;line-height:1.75;color:#10203a"><b>法人様の車両・重機・在庫品をまとめて買取します。</b>建設会社・運送会社・工場・事業者様の車両、建設機械、農業機械、自動車部品、余剰在庫など、台数・数量を問わずご相談ください。</p>
   <div class="ez-f"><label for="ez-company">会社名<span class="ez-req">必須</span></label><input type="text" id="ez-company" name="company" autocomplete="organization" placeholder="例：○○建設株式会社"></div>
   <div class="ez-f"><label for="ez-dept">部署<span class="ez-opt">任意</span></label><input type="text" id="ez-dept" name="dept" placeholder="例：機材部"></div>
   <div class="ez-f"><span class="ez-lb">売却予定の種類<span class="ez-req">必須</span><span class="ez-opt">複数選択可</span></span><div class="ez-seg"><label><input type="checkbox" name="kinds" value="乗用車・軽自動車"><span>乗用車・軽自動車</span></label><label><input type="checkbox" name="kinds" value="トラック・バス"><span>トラック・バス</span></label><label><input type="checkbox" name="kinds" value="重機・建設機械"><span>重機・建設機械</span></label><label><input type="checkbox" name="kinds" value="フォークリフト"><span>フォークリフト</span></label><label><input type="checkbox" name="kinds" value="農機具"><span>農機具</span></label><label><input type="checkbox" name="kinds" value="その他"><span>その他</span></label></div></div>
@@ -1322,7 +1323,7 @@ a.fact:hover{border-color:#77797f}
   <input type="text" name="city" id="ez-city" placeholder="市区町村・町名（例：上尾市本町）" style="margin-top:8px" aria-label="市区町村・町名"><input type="text" id="ez-addr" autocomplete="address-line2" placeholder="番地・建物名（例：1-2-3 ○○マンション101）" style="margin-top:8px" aria-label="番地・建物名"></div>
  <div class="ez-f"><label for="ez-name"><span data-for="個人">お名前</span><span data-for="法人" hidden>ご担当者名</span><span class="ez-req">必須</span></label><input type="text" id="ez-name" name="name" autocomplete="name" placeholder="例：山田 太郎"></div>
  <div class="ez-f"><label for="ez-phone">電話番号<span class="ez-req">必須</span></label><input type="tel" id="ez-phone" name="phone" autocomplete="tel" inputmode="tel" placeholder="例：090-1234-5678"></div>
- <details class="ez-more" id="ez-more2"><summary>＋ メールアドレス・ご質問（任意）</summary>
+ <details class="ez-more" id="ez-more2"><summary>＋ メールアドレス・ご質問</summary>
  <div class="ez-f"><label for="ez-email">メールアドレス<span data-for="個人" class="ez-opt">任意</span><span data-for="法人" class="ez-req" hidden>必須</span></label><input type="email" id="ez-email" name="email" autocomplete="email" placeholder="例：taro@example.com"></div>
  <div class="ez-f"><label for="ez-note">ご質問・ご要望<span class="ez-opt">任意</span></label><textarea id="ez-note" name="note" placeholder="例：鍵なし、工場の閉鎖でまとめて売りたい、平日の夕方に連絡がほしい など"></textarea></div>
  </details>
