@@ -302,8 +302,8 @@ footer a{text-decoration:underline}
 const cash=["埼玉県","東京都"],kanto=["神奈川県","千葉県","群馬県","栃木県","茨城県"];
 const up=()=>{const v=p.value;let c,t;
 if(cash.includes(v)){c="ok";t="✅ "+v+"は<b>無料引取り</b>・<b>引取り当日に現金払い</b>に対応しています。";}
-else if(kanto.includes(v)||["愛知県","岐阜県","三重県","静岡県"].includes(v)){c="ok";t="✅ "+v+"は<b>無料引取り</b>に対応しています（お支払いはお振込み）。";}
-else{c="info";t="ℹ️ "+v+"は、<b>トラック・バス・建設機械・重機・農業機械</b>を<b>無料引取り</b>で買取しています（お支払いはお振込み）。乗用車は写真を拝見してから、対応をご相談させていただきます。";}
+else if(kanto.includes(v)||["愛知県","岐阜県","三重県","静岡県"].includes(v)){c="ok";t="✅ "+v+"は<b>無料引取り</b>に対応しています（お支払いは現金・銀行振込、ご希望の方法でOK）。";}
+else{c="info";t="ℹ️ "+v+"は、<b>トラック・バス・建設機械・重機・農業機械</b>を<b>無料引取り</b>で買取しています（お支払いは現金・銀行振込、ご希望の方法でOK）。乗用車は写真を拝見してから、対応をご相談させていただきます。";}
 z.className="ez-zone "+c;z.innerHTML=t;z.hidden=false;};
 p.addEventListener("change",up);up();})();
 </script>
