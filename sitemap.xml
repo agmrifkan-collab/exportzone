@@ -61,6 +61,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://exportzone.jp/all-models.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://exportzone.jp/kei-car-buying.html</loc>
     <lastmod>2026-12-05</lastmod>
     <priority>0.8</priority>
