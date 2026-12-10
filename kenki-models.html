@@ -101,6 +101,47 @@ footer a{text-decoration:underline}
 <nav class="crumb" aria-label="パンくずリスト"><ol><li><a href="./">トップ</a></li><li><a href="./kenki.html">重機・建設機械買取</a></li><li aria-current="page">メーカー別・型式一覧</li></ol></nav>
 <section class="sec mk-intro"><h3>メーカーから探す</h3><nav class="mk-nav" aria-label="メーカー一覧"><a href="#pc200">コマツ PC200<small>人気の20tクラス</small></a><a href="#komatsu">コマツ<small>PCシリーズ・D・WA</small></a><a href="#hitachi">日立建機<small>ZAXIS ZX・EX</small></a><a href="#kobelco">コベルコ建機<small>SKシリーズ</small></a><a href="#cat">CAT（キャタピラー三菱）<small>320・312・308</small></a><a href="#sumitomo">住友建機<small>SHシリーズ</small></a><a href="#kubota">クボタ<small>KX・Uシリーズ</small></a><a href="#yanmar">ヤンマー<small>ViO・B・SV</small></a><a href="#other">その他メーカー<small>タケウチ・IHI・ボブキャットほか</small></a><a href="#crane">クレーン・高所作業車・その他<small>タダノ・加藤・アイチ</small></a></nav>
 <p>ユンボ（バックホー）・油圧ショベル・ミニショベル・ブルドーザ・ホイールローダー・クレーンなど、全1129機種以上が買取対象です。一覧にない型式もご相談ください。</p></section>
+<style>
+.inh{position:relative;margin:26px auto 4px;width:calc(100% - 24px);max-width:880px;box-sizing:border-box;padding:3px;border-radius:20px;overflow:hidden;isolation:isolate}
+.inh::before{content:"";position:absolute;inset:-60%;z-index:-2;background:conic-gradient(from 0deg,transparent 0 58%,rgba(217,164,58,.45) 74%,#f6d77a 86%,#fff3c4 90%,transparent 100%);animation:inhSpin 8s linear infinite}
+.inh-in{position:relative;border-radius:17px;padding:24px 20px 22px;background:linear-gradient(160deg,#2a2112 0%,#1f2024 55%,#18191c 100%);text-align:center;overflow:hidden}
+.inh-in::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.10),transparent);transform:skewX(-18deg);animation:inhShine 9s ease-in-out 2s infinite}
+.inh-tag{display:inline-block;font-weight:900;font-size:13px;letter-spacing:.1em;color:#1d1e21;background:linear-gradient(180deg,#f6d77a,#d9a43a);border-radius:999px;padding:4px 14px}
+.inh .kojin{margin:14px auto 0;max-width:560px;font-size:14px;color:#d8d2c4;line-height:1.8}
+.inh h3{margin:10px 0 6px;font-size:clamp(22px,5.6vw,34px);font-weight:900;line-height:1.35;color:#fff;letter-spacing:.02em}
+.inh h3 em{font-style:normal;color:#ffd666;text-shadow:0 0 18px rgba(255,200,80,.45)}
+.inh .lead2{font-size:clamp(15px,3.8vw,18px);font-weight:800;color:#ffe7a6;margin:0 0 16px;line-height:1.6}
+.inh ul{list-style:none;margin:0 auto;padding:0;display:grid;gap:10px;max-width:640px;text-align:left}
+.inh li{display:flex;gap:10px;align-items:flex-start;background:rgba(255,255,255,.05);border:1px solid rgba(255,214,102,.28);border-radius:12px;padding:12px 14px;font-size:15px;font-weight:700;line-height:1.6;opacity:0;transform:translateY(12px);animation:inhUp .6s ease forwards}
+.inh li:nth-child(1){animation-delay:.2s}.inh li:nth-child(2){animation-delay:.45s}.inh li:nth-child(3){animation-delay:.7s}.inh li:nth-child(4){animation-delay:.95s}
+.inh li b{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#e3131d;color:#fff;font-size:14px}
+.inh li strong{color:#ffd666}
+.inh .ctas2{margin-top:16px;display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.inh .ctas2 a{font-weight:900;text-decoration:none;border-radius:12px;padding:12px 18px;font-size:15px}
+.inh .ctas2 .f{background:#e3131d;color:#fff}.inh .ctas2 .l{background:#06c755;color:#fff}.inh .ctas2 .t{background:#fff;color:#1d1e21}
+.ctas .f{background:#1d1e22;color:#fff;border:2px solid #fff;text-decoration:none}
+@keyframes inhSpin{to{transform:rotate(360deg)}}
+@keyframes inhShine{0%{left:-60%}55%,100%{left:130%}}
+@keyframes inhPulse{0%,100%{box-shadow:0 0 0 0 rgba(246,215,122,.6)}50%{box-shadow:0 0 0 8px rgba(246,215,122,0)}}
+@keyframes inhUp{to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.inh::before,.inh-in::after,.inh-tag{animation:none}.inh li{animation:none;opacity:1;transform:none}}
+</style>
+<section class="inh" id="souzoku" aria-labelledby="inh-h">
+ <div class="inh-in">
+  <span class="inh-tag">相続・名義人不在の車もOK</span>
+  <p class="kojin">故人が大切にされてきた一台を、ご家族に代わって次のオーナーへおつなぎします。</p>
+  <h3 id="inh-h">持ち主（名義人）が<br><em>亡くなられた重機・機械</em>も<br>買取できます</h3>
+  <p class="lead2">名義人の方が亡くなられた場合もご相談ください。書類の準備から手続きまで、当社がスムーズに進めます。</p>
+  <ul>
+   <li><b>1</b><span>ご家族・相続人の方からのご相談で<strong>買取OK</strong>です。</span></li>
+   <li><b>2</b><span>必要な書類（戸籍謄本・遺産分割協議書など）は、<strong>当社がわかりやすくご案内</strong>し、準備をお手伝いします。</span></li>
+   <li><b>3</b><span>名義変更・抹消登録などの手続きは<strong>当社が無料で代行</strong>します。</span></li>
+   <li><b>4</b><span>手続きが完了したら、<strong>書類のコピーをお渡し</strong>します。安心して保管していただけます。</span></li>
+  </ul>
+  <div class="ctas2"><a class="f" href="./satei.html">フォームで相談</a><a class="l" href="https://line.me/ti/p/VcqKQ0PYkN" target="_blank" rel="noopener">LINEで相談する</a><a class="t" href="tel:0120888405">☎ 0120-888-405</a></div>
+ </div>
+</section>
+
 <section class="sec" id="pc200"><h3>コマツ PC200 買取（全年式・PC200-1〜PC200-11）</h3>
 <p class="mk-p">コマツ PC200 は国内外で需要の高い20tクラスの油圧ショベル（ユンボ）です。PC200-6・PC200-7・PC200-8・PC200-10 など世代を問わず、古い・動かない・稼働時間が多い車両も買取対象です。海外輸出ルートがあるため、国内で値段がつきにくい年式でも査定できます。</p>
 <ul class="ez-chips pop"><li>PC200-1</li><li>PC200-2</li><li>PC200-3</li><li>PC200-5</li><li>PC200-6</li><li>PC200-7</li><li>PC200-8</li><li>PC200-10</li><li>PC200-11</li><li>PC200LC-8</li><li>PC200-8 ハイブリッド</li></ul>
