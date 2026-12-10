@@ -110,6 +110,24 @@ footer{padding:24px 0 110px;text-align:center;font-size:12px;color:#888}
 .hero h1{color:#fff}.hero .note{color:#ccc}.types span{background:#e9ecf1;color:#1c1f24}.why b{color:#b00d16}.steps b{color:#1c1f24}.steps p{color:#444}.note{color:#666}.sec .w>p,.makers a{color:#1c1f24}.final h2,.final p{color:#fff}.final .note{color:#ccc}.ok div{color:#1c1f24}.gal figcaption{color:#1c1f24}.co td{color:#1c1f24}.co th{color:#666}
 .qf form{display:grid;gap:12px;background:#fff;border:1px solid #dfe2e7;border-radius:14px;padding:16px}.qf label{display:grid;gap:5px;font-weight:800;font-size:14px;color:#1c1f24}.qf input[type=text],.qf input[type=tel],.qf select{width:100%;font-size:16px;padding:11px 10px;border:1px solid #c9cdd4;border-radius:10px;background:#fff;color:#1c1f24;font-family:inherit}.qf input[type=file]{font-size:14px;font-weight:400}.qf .qc{display:flex;gap:8px;align-items:center;font-weight:400}.qf .qc input{width:20px;height:20px}.qf button{border:0;cursor:pointer;width:100%;font-family:inherit}.qhp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}#q-msg{margin:0;color:#b00d16;font-size:14px;font-weight:700}#q-done{background:#e8f7ee;border:1px solid #06c755;border-radius:12px;padding:16px;color:#14532d;font-size:15px}
 .badges div{color:#fff}.hero .cta .b-web{color:#fff}
+.mbar{gap:10px;padding:10px 10px calc(10px + env(safe-area-inset-bottom))}.mbar a{padding:12px 6px}.mbar .m1{font-size:30px;letter-spacing:.01em}.mbar .m2{font-size:26px}.mbar small{font-size:13px;margin-bottom:2px}
+.hero .ph{max-width:none}
+.hero .kick{font-size:14px;color:#ffe08a;border-color:#ffe08a88;background:#ffffff14}
+.hero h1{color:#fff;text-shadow:0 2px 12px #0008}
+.hero h1 em{color:#ffd23f}
+.hero p.sub{color:#fff;font-size:16.5px;line-height:1.75;font-weight:600}
+@media(min-width:900px){
+.hero{padding:40px 0 44px}
+.hero .w{max-width:1120px;display:grid;grid-template-columns:.95fr 1.05fr;column-gap:32px;align-items:center;text-align:left;grid-template-areas:"kick ph" "h1 ph" "sub ph" "badges badges" "cta cta" "note note"}
+.hero .kick{grid-area:kick;justify-self:start;font-size:15px}
+.hero h1{grid-area:h1;font-size:clamp(28px,2.45vw,36px);margin:16px 0 12px}
+.hero p.sub{grid-area:sub;font-size:18px;margin:0}
+.hero .ph{grid-area:ph;margin:0;aspect-ratio:4/3}
+.hero .badges{grid-area:badges;margin-top:26px;grid-template-columns:repeat(4,1fr)}
+.hero .cta{grid-area:cta}
+.hero .note{grid-area:note;text-align:center}
+}
+.hero .badges div{text-align:center}
 </style>
 </head>
 <body>
