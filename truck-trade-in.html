@@ -5,7 +5,7 @@
 <!-- Google Analytics -->
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TN5JL7CW"></script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-J9476L6JZD"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-J9476L6JZD");gtag("config","AW-18612544472");document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a");if(!a)return;var h=a.getAttribute("href")||"";if(h.indexOf("tel:")===0)gtag("event","phone_click",{link_url:h,page:location.pathname});else if(h.indexOf("line.me")>-1)gtag("event","line_click",{link_url:h,page:location.pathname});else if(h.indexOf("mailto:")===0)gtag("event","email_click",{page:location.pathname});},true);</script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-J9476L6JZD");gtag("config","AW-18612544472");document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a");if(!a)return;var h=a.getAttribute("href")||"";if(h.indexOf("tel:")===0)(gtag("event","phone_click",{link_url:h,page:location.pathname}),gtag("event","conversion",{send_to:"AW-18612544472/Ox5YCPXYncodENjHk6tF"}));else if(h.indexOf("line.me")>-1)(gtag("event","line_click",{link_url:h,page:location.pathname}),gtag("event","conversion",{send_to:"AW-18612544472/j0UmCPjYncodENjHk6tF"}));else if(h.indexOf("mailto:")===0)gtag("event","email_click",{page:location.pathname});},true);</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>トラック下取り・乗り換え｜過走行でも下取りOK・低走行トラックへ全国対応｜EXPORT ZONE</title>
 <meta name="description" content="今お使いのトラックを下取りして、走行距離の少ない中古トラックへ乗り換え。過走行・事故歴・不動のトラックも海外輸出ルートで下取りOK。下取り額は購入代金から差し引き。2t・4t・大型・ダンプ・冷凍車など全車種、日本全国対応。電話0120-888-405・LINEで無料相談。">
@@ -496,7 +496,7 @@ if(total>22*1024*1024)return fail("ファイルの容量が大きすぎます。
 $("ez-send").disabled=true;$("ez-send").textContent="送信中…";
 try{const r=await fetch(API,{method:"POST",body:fd});const j=await r.json().catch(()=>({}));
 if(!r.ok||!j.ok)return fail(j.error||"送信できませんでした。お手数ですが 0120-888-405 までお電話ください。");
-fm.style.display="none";$("ez-done").style.display="block";if(window.gtag)gtag("event","generate_lead",{form:"truck_trade_in",page:location.pathname});$("ez-done").focus();$("ez-done").scrollIntoView({behavior:"smooth",block:"center"});
+fm.style.display="none";$("ez-done").style.display="block";if(window.gtag)(gtag("event","generate_lead",{form:"truck_trade_in",page:location.pathname}),gtag("event","conversion",{send_to:"AW-18612544472/3PanCPLYncodENjHk6tF"}));$("ez-done").focus();$("ez-done").scrollIntoView({behavior:"smooth",block:"center"});
 }catch(_){fail("送信できませんでした。通信状況をご確認のうえ、もう一度お試しいただくか、0120-888-405 までお電話ください。");}});
 })();</script>
 </body>

@@ -5,7 +5,7 @@
 <!-- Google Analytics -->
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TN5JL7CW"></script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-J9476L6JZD"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-J9476L6JZD");gtag("config","AW-18612544472");document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a");if(!a)return;var h=a.getAttribute("href")||"";if(h.indexOf("tel:")===0)gtag("event","phone_click",{link_url:h,page:location.pathname});else if(h.indexOf("line.me")>-1)gtag("event","line_click",{link_url:h,page:location.pathname});else if(h.indexOf("mailto:")===0)gtag("event","email_click",{page:location.pathname});},true);</script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-J9476L6JZD");gtag("config","AW-18612544472");document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a");if(!a)return;var h=a.getAttribute("href")||"";if(h.indexOf("tel:")===0)(gtag("event","phone_click",{link_url:h,page:location.pathname}),gtag("event","conversion",{send_to:"AW-18612544472/Ox5YCPXYncodENjHk6tF"}));else if(h.indexOf("line.me")>-1)(gtag("event","line_click",{link_url:h,page:location.pathname}),gtag("event","conversion",{send_to:"AW-18612544472/j0UmCPjYncodENjHk6tF"}));else if(h.indexOf("mailto:")===0)gtag("event","email_click",{page:location.pathname});},true);</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 
 <title>廃車買取 埼玉｜0円以上・引取り無料・当日現金払い｜事故車・不動車OK｜EXPORT ZONE</title>
@@ -2477,7 +2477,7 @@ fm.addEventListener("submit",async e=>{e.preventDefault();$("ez-msg").className=
   $("ez-send").disabled=true;$("ez-send").textContent="送信中…";
   try{const r=await fetch(API,{method:"POST",body:fd});const j=await r.json().catch(()=>({}));
     if(!r.ok||!j.ok)return fail(j.error||"送信できませんでした。お手数ですが 0120-888-405 までお電話ください。");
-    fm.style.display="none";$("ez-done").style.display="block";if(window.gtag)gtag("event","generate_lead",{form:"satei",page:location.pathname});$("ez-done").focus();$("ez-done").scrollIntoView({behavior:"smooth",block:"center"});
+    fm.style.display="none";$("ez-done").style.display="block";if(window.gtag)(gtag("event","generate_lead",{form:"satei",page:location.pathname}),gtag("event","conversion",{send_to:"AW-18612544472/3PanCPLYncodENjHk6tF"}));$("ez-done").focus();$("ez-done").scrollIntoView({behavior:"smooth",block:"center"});
   }catch(_){fail("送信できませんでした。通信状況をご確認のうえ、もう一度お試しいただくか、0120-888-405 までお電話ください。");}
 });
 })();
