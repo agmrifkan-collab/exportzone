@@ -131,16 +131,15 @@ footer a{text-decoration:underline}
 @keyframes inhUp{to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.inh::before,.inh-in::after,.inh-tag{animation:none}.inh li{animation:none;opacity:1;transform:none}}
 </style>
-<section id="qform" aria-labelledby="qform-h" style="margin:18px auto 0;width:calc(100% - 24px);max-width:880px;box-sizing:border-box;background:#fff;border:2px solid #e3131d;border-radius:16px;padding:16px 16px 14px;color:#10203a">
- <h2 id="qform-h" style="margin:0 0 4px;font-size:clamp(18px,4.6vw,22px);font-weight:900">かんたん査定（30秒）</h2>
- <p style="margin:0 0 12px;font-size:13px;line-height:1.6">4項目だけ。担当者から24時間以内にお電話します。写真で詳しく査定したい方は<a href="https://line.me/ti/p/VcqKQ0PYkN" target="_blank" rel="noopener noreferrer" style="text-decoration:underline">LINEで写真を送る</a>方法もあります。</p>
- <form id="qf" novalidate style="display:grid;gap:10px">
-  <select name="kind" aria-label="お車・機械の種類" style="padding:12px;border-radius:10px;border:1px solid #c9ced8;font-size:16px"><option>乗用車・軽自動車</option><option>トラック・バス</option><option>重機・建設機械</option><option>フォークリフト</option><option>農業機械</option><option>その他</option></select>
-  <input name="maker" placeholder="メーカー（例：トヨタ／日野／コマツ）" style="padding:12px;border-radius:10px;border:1px solid #c9ced8;font-size:16px">
-  <input name="name" autocomplete="name" placeholder="お名前" style="padding:12px;border-radius:10px;border:1px solid #c9ced8;font-size:16px">
-  <input name="phone" type="tel" autocomplete="tel" placeholder="電話番号" style="padding:12px;border-radius:10px;border:1px solid #c9ced8;font-size:16px">
-  <label style="font-size:13px"><input type="checkbox" id="qf-ok"> 個人情報の取り扱いに同意します（データは7日後に自動削除）</label>
-  <button type="submit" id="qf-send" style="padding:14px;border:0;border-radius:12px;background:#e3131d;color:#fff;font-size:17px;font-weight:900">無料で査定を依頼する</button>
+<section id="qform" aria-labelledby="qform-h" style="margin:14px auto 0;width:calc(100% - 24px);max-width:880px;box-sizing:border-box;background:#fff;border:2px solid #e3131d;border-radius:14px;padding:11px 12px 10px;color:#10203a"><style>#qform input,#qform select{width:100%;min-width:0;box-sizing:border-box}#qform input[type=checkbox]{width:auto;min-width:0}#qform form{grid-template-columns:minmax(0,1fr)}</style>
+ <h2 id="qform-h" style="margin:0 0 2px;font-size:clamp(16px,4.2vw,19px);font-weight:900">かんたん査定（30秒）</h2>
+ <p style="margin:0 0 8px;font-size:12.5px;line-height:1.5">4項目だけ・24時間以内にお電話します。<a href="https://line.me/ti/p/VcqKQ0PYkN" target="_blank" rel="noopener noreferrer" style="text-decoration:underline">LINEで写真を送る</a>のもOK。</p>
+ <form id="qf" novalidate style="display:grid;gap:7px">
+  <select name="kind" aria-label="お車・機械の種類" style="padding:9px 10px;border-radius:9px;border:1px solid #c9ced8;font-size:16px"><option>乗用車・軽自動車</option><option>トラック・バス</option><option>重機・建設機械</option><option>フォークリフト</option><option>農業機械</option><option>その他</option></select>
+  <input name="maker" placeholder="メーカー（例：トヨタ／日野／コマツ）" style="padding:9px 10px;border-radius:9px;border:1px solid #c9ced8;font-size:16px">
+  <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:7px"><input name="name" autocomplete="name" placeholder="お名前" style="padding:9px 10px;border-radius:9px;border:1px solid #c9ced8;font-size:16px"><input name="phone" type="tel" autocomplete="tel" placeholder="電話番号" style="padding:9px 10px;border-radius:9px;border:1px solid #c9ced8;font-size:16px"></div>
+  <label style="font-size:12px;line-height:1.4"><input type="checkbox" id="qf-ok"> 個人情報の取り扱いに同意します（データは7日後に自動削除）</label>
+  <button type="submit" id="qf-send" style="padding:11px;border:0;border-radius:10px;background:#e3131d;color:#fff;font-size:16px;font-weight:900">無料で査定を依頼する</button>
   <p id="qf-msg" role="status" style="margin:0;font-size:14px;font-weight:700"></p>
  </form>
 </section>
