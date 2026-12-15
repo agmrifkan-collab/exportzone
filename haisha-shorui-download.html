@@ -128,6 +128,87 @@ f.addEventListener("submit",async e=>{e.preventDefault();const v=n=>(f.elements[
  </div>
  <p class="note">※PDFを印刷し、ボールペンで記入してください。書式は参考様式です。窓口によって指定がある場合は、窓口の様式をご利用ください。</p>
 </div>
+<div class="sec" id="make-pdf">
+ <style>#make-pdf .tabs{display:flex;gap:8px;margin:0 0 12px}#make-pdf .tabs button{flex:1;padding:11px 6px;border-radius:10px;border:1px solid #c9ced8;background:#fff;color:#10203a;font-weight:800;font-size:15px}#make-pdf .tabs button.on{background:#e3131d;color:#fff;border-color:#e3131d}#make-pdf label{display:block;font-size:13px;font-weight:800;margin:10px 0 4px}#make-pdf input,#make-pdf select,#make-pdf textarea{width:100%;min-width:0;box-sizing:border-box;padding:10px;border:1px solid #c9ced8;border-radius:8px;font-size:16px;background:#fff;color:#10203a;font-family:inherit}#make-pdf .g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}#make-pdf .mk{display:block;width:100%;margin-top:14px;padding:13px;border:0;border-radius:10px;background:#e3131d;color:#fff;font-size:17px;font-weight:900}#make-pdf .ck{display:flex;gap:8px;align-items:flex-start;font-weight:500;font-size:13px;line-height:1.6;margin-top:12px}#make-pdf .ck input{width:auto;margin-top:4px}#mk-msg{font-size:14px;font-weight:700;margin:8px 0 0}</style>
+ <h3>オンラインで書類を作成（PDF）</h3>
+ <p class="note" style="margin-top:0">入力すると、書類のPDFができあがります。印刷して、実印を押してお使いください。入力内容はこの端末の中でPDFにするだけで、同意しない限り送信されません。</p>
+ <div class="tabs" role="tablist"><button type="button" class="on" data-t="joto">譲渡証明書</button><button type="button" data-t="inin">委任状</button></div>
+ <form id="mkf" autocomplete="off">
+  <div data-p="joto">
+   <label>車名（メーカー）</label><input name="j_maker" placeholder="例：トヨタ">
+   <label>型式</label><input name="j_model" placeholder="例：DBA-ZZZ00">
+   <label>車台番号</label><input name="j_vin" placeholder="例：ZZZ00-0000000">
+   <label>原動機の型式</label><input name="j_eng" placeholder="例：1ZZ">
+   <label>住所（譲渡人・旧所有者）</label><input name="j_from_addr" placeholder="印鑑証明書のとおり">
+   <p class="note" style="margin:10px 0 0">※譲渡年月日・氏名又は名称・印は、印刷後に手書きで記入してください（横向きで印刷）。</p>
+  </div>
+  <div data-p="inin" hidden>
+   <label>自動車登録番号又は車台番号</label><input name="i_no" placeholder="例：大宮 300 あ 00-00">
+   <label>委任者の氏名又は名称</label><input name="i_own_name">
+   <label>委任者の住所</label><input name="i_own_addr" placeholder="印鑑証明書のとおり">
+   <p class="note" style="margin:10px 0 0">※受任者・手続きの種類・日付・印は、印刷後に手書きで記入してください。</p>
+  </div>
+  <button type="button" class="mk" id="mk-pdf">PDFを作成する（無料）</button>
+  <div style="margin-top:16px;padding-top:4px;border-top:1px solid #c9ced8">
+   <label class="ck"><input type="checkbox" id="mk-ok"><span>入力内容を当社（EXPORT ZONE）へ送信することに同意します。書類づくりのご案内のためにのみ使用します。<br><span style="font-weight:700">※PDFを作るだけなら、チェックは不要です。</span></span></label>
+   <div id="mk-send" hidden><div class="g2"><div><label>お名前</label><input name="c_name" autocomplete="name"></div><div><label>電話番号</label><input name="c_phone" type="tel" autocomplete="tel"></div></div></div>
+  </div>
+  <p id="mk-msg" role="status"></p><div id="mk-res"></div>
+ </form>
+</div>
+<script>
+(function(){
+const F=document.getElementById("mkf");if(!F)return;const E=n=>F.elements[n],V=n=>(E(n).value||"").trim(),M=document.getElementById("mk-msg"),ok=document.getElementById("mk-ok"),sd=document.getElementById("mk-send");let cur="joto";const t0=Date.now();
+const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+
+document.querySelectorAll("#make-pdf .tabs button").forEach(b=>b.onclick=()=>{cur=b.dataset.t;document.querySelectorAll("#make-pdf .tabs button").forEach(x=>x.classList.toggle("on",x===b));F.querySelectorAll("[data-p]").forEach(p=>p.hidden=p.dataset.p!==cur);M.textContent=""});
+ok.onchange=()=>{sd.hidden=!ok.checked};
+const wareki=s=>{if(!s)return"令和　　年　　月　　日";const[a,b,c]=s.split("-").map(Number);if(a>=2019)return"令和"+(a-2018===1?"元":a-2018)+"年"+b+"月"+c+"日";return"平成"+(a-1988)+"年"+b+"月"+c+"日"};
+const FONT='"MaruDoc","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans JP","Noto Sans CJK JP",Meiryo,sans-serif';
+const W=1240,H=1754;
+function mk(){const c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,W,H);x.fillStyle="#000";x.strokeStyle="#000";x.lineWidth=3;x.textBaseline="middle";return[c,x]}
+function wrap(x,t,w){const out=[];String(t).split("\n").forEach(p=>{let l="";for(const ch of p){if(x.measureText(l+ch).width>w&&l){out.push(l);l=ch}else l+=ch}out.push(l)});return out}
+function txt(x,t,px,py,size,o){o=o||{};x.font=(o.b?"700 ":"400 ")+size+"px "+FONT;x.textAlign=o.a||"left";x.fillStyle=o.c||"#000";x.fillText(t,px,py)}
+function box(x,X,Y,w,h){x.strokeRect(X,Y,w,h)}
+function lab(x,t,X,Y,w,h){box(x,X,Y,w,h);txt(x,t,X+w/2,Y+h/2,28,{a:"center",b:1})}
+function val(x,t,X,Y,w,h,size,pad){size=size||32;pad=pad||18;x.font=size+"px "+FONT;if(h<=130&&t.indexOf("\n")<0)while(size>22&&x.measureText(t).width>w-pad*2){size-=2;x.font=size+"px "+FONT}let L=wrap(x,t,w-pad*2);while(L.length*size*1.45>h-12&&size>20){size-=2;x.font=size+"px "+FONT;L=wrap(x,t,w-pad*2)}box(x,X,Y,w,h);L.forEach((l,i)=>txt(x,l,X+pad,Y+pad+size*.75+i*size*1.45,size))}
+function seal(x,cx,cy){x.save();x.setLineDash([8,8]);x.strokeStyle="#999";x.lineWidth=2;x.beginPath();x.arc(cx,cy,48,0,7);x.stroke();x.restore();txt(x,"実印",cx,cy,26,{a:"center",c:"#999"})}
+let BGI=null;function bg(){return BGI||(BGI=new Promise((ok,ng)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=ng;i.src=window.__BG||"./docs/joto-form-bg.jpg"}))}
+async function joto(){const im=await bg(),c=document.createElement("canvas");c.width=im.width;c.height=im.height;const x=c.getContext("2d"),k=im.width/1013;x.drawImage(im,0,0);x.fillStyle="#000";x.textBaseline="middle";
+ const put=(t,X,Y,w,h,z,ml)=>{if(!t)return;let f=z*k;const set=()=>{x.font="400 "+f+"px "+FONT};set();let L=ml?wrap(x,t,(w-12)*k):[t];if(!ml)while(f>14*k&&x.measureText(t).width>(w-12)*k){f-=1;set()}while(ml&&L.length*f*1.5>(h-10)*k&&f>12*k){f-=1;set();L=wrap(x,t,(w-12)*k)}x.textAlign="left";const n=L.length,y0=(Y+h/2)*k-(n-1)*f*.75;L.forEach((l,i)=>x.fillText(l,(X+6)*k,y0+i*f*1.5))};
+ put(V("j_maker"),131,159,101,62,17);put(V("j_model"),233,159,105,62,17);put(V("j_vin"),339,159,224,62,18);put(V("j_eng"),564,159,124,62,17);
+ put(V("j_from_addr"),233,258,330,88,17,1);return c}
+function inin(){const[c,x]=mk(),S=1060/970,P=(a,b)=>[90+(a-160)*S,330+(b-133)*S],R=(a,b,w,h)=>{const q=P(a,b);x.strokeRect(q[0],q[1],w*S,h*S)},T=(t,a,b,z,o)=>{const q=P(a,b);txt(x,t,q[0],q[1],z*S,o)},Ln=(a,b,e)=>{const q=P(a,b),r=P(e,b);x.lineWidth=2;x.beginPath();x.moveTo(q[0],q[1]);x.lineTo(r[0],r[1]);x.stroke();x.lineWidth=3},Vf=(t,a,b,e,z)=>{if(!t)return;let f=z*S;x.font=f+"px "+FONT;while(f>20&&x.measureText(t).width>(e-a)*S-10){f-=2;x.font=f+"px "+FONT}const q=P(a,b);txt(x,t,q[0]+6,q[1]-f*.62,f)};
+ R(160,133,971,595);T("委　任　状",655,190,34,{a:"center",b:1});
+ T("住 所",432,241,17);Ln(431,251,877);T("受 任 者",331,270,17);T("氏 名",432,296,17);Ln(431,306,877);
+ T("上記の者を代理人と定め、下記自動車の",248,372,17);Ln(557,378,803);T("申請に関する権限を委任します。",811,372,17);T("（注 移転登録、変更登録、抹消登録の別）",675,398,12,{a:"center"});
+ R(369,460,569,67);const m=P(535,460);x.beginPath();x.moveTo(m[0],m[1]);x.lineTo(m[0],P(535,527)[1]);x.stroke();T("自 動 車 登 録 番 号",376,483,16);T("又 は 車 台 番 号",376,507,16);Vf(V("i_no"),537,509,938,26);
+ T("令和",893,570,17);T("年",972,570,17);T("月",1030,570,17);T("日",1088,570,17);
+ T("委 任 者",187,614,17);T("氏名又は名称",187,653,17);T("㊞",605,653,15);Ln(177,668,623);Vf(V("i_own_name"),300,668,590,24);T("住　　所",187,693,17);Ln(177,705,623);Vf(V("i_own_addr"),262,705,623,22);
+ T("委 任 者",674,614,17);T("氏名又は名称",674,653,17);T("㊞",1098,653,15);Ln(666,668,1111);T("住　　所",674,693,17);Ln(666,705,1111);
+ txt(x,"※印刷後に、受任者・手続きの種類・日付を記入し、実印を押してください。",90,1110,24,{c:"#444"});txt(x,"※本書式は参考様式です。　EXPORT ZONE　0120-888-405",90,1150,22,{c:"#666"});return c}
+function pdf(c,pw,ph){pw=pw||595.28;ph=ph||841.89;const b=atob(c.toDataURL("image/jpeg",.92).split(",")[1]),n=b.length,j=new Uint8Array(n);for(let i=0;i<n;i++)j[i]=b.charCodeAt(i);
+ const e=new TextEncoder(),P=[];let len=0;const add=a=>{const u=typeof a==="string"?e.encode(a):a;P.push(u);len+=u.length},off=[];
+ const ob=(i,f)=>{off[i]=len;add(i+" 0 obj\n");f();add("\nendobj\n")};add("%PDF-1.4\n");
+ ob(1,()=>add("<</Type/Catalog/Pages 2 0 R>>"));ob(2,()=>add("<</Type/Pages/Kids[3 0 R]/Count 1>>"));
+ ob(3,()=>add("<</Type/Page/Parent 2 0 R/MediaBox[0 0 "+pw+" "+ph+"]/Resources<</XObject<</Im0 4 0 R>>>>/Contents 5 0 R>>"));
+ ob(4,()=>{add("<</Type/XObject/Subtype/Image/Width "+c.width+"/Height "+c.height+"/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length "+n+">>\nstream\n");add(j);add("\nendstream")});
+ const cs="q "+pw+" 0 0 "+ph+" 0 0 cm /Im0 Do Q";ob(5,()=>add("<</Length "+cs.length+">>\nstream\n"+cs+"\nendstream"));
+ const xr=len;add("xref\n0 6\n0000000000 65535 f \n");for(let i=1;i<=5;i++)add(String(off[i]).padStart(10,"0")+" 00000 n \n");add("trailer\n<</Size 6/Root 1 0 R>>\nstartxref\n"+xr+"\n%%EOF");
+ const o=new Uint8Array(len);let p=0;P.forEach(u=>{o.set(u,p);p+=u.length});return new Blob([o],{type:"application/pdf"})}
+document.getElementById("mk-pdf").onclick=async()=>{M.style.color="#e3131d";
+ if(cur==="joto"&&!V("j_vin")&&!V("j_from_addr"))return M.textContent="車台番号または住所を入力してください。";
+ if(cur==="inin"&&!V("i_own_name"))return M.textContent="委任者（所有者）の氏名を入力してください。";
+ if(ok.checked&&(!V("c_name")||!/\d{2,}.*\d{2,}/.test(V("c_phone"))))return M.textContent="送信する場合は、お名前と電話番号を入力してください。";
+ try{if(window.FontFace&&!window.__mk){window.__mk=1;const fs=[["400","Medium"],["700","Bold"]].map(a=>new FontFace("MaruDoc","url(./fonts/MaruFoPro-"+a[1]+".woff2) format('woff2')",{weight:a[0]}).load().then(f=>{document.fonts.add(f)}).catch(()=>{}));await Promise.all(fs)}}catch(_){}
+ const c=cur==="joto"?await joto():inin(),blob=cur==="joto"?pdf(c,c.width/200*72,c.height/200*72):pdf(c),fn=(cur==="joto"?"譲渡証明書":"委任状")+".pdf",u=URL.createObjectURL(blob),R=document.getElementById("mk-res");R.innerHTML="";const A=document.createElement("a");A.href=u;A.download=fn;A.target="_blank";A.rel="noopener";A.textContent="📄 PDFを開く・保存する（"+fn+"）";A.style.cssText="display:block;text-align:center;margin-top:10px;padding:12px;border-radius:10px;background:#0a7a3a;color:#fff;font-weight:900;text-decoration:none";R.appendChild(A);const I=document.createElement("img");I.src=c.toDataURL("image/jpeg",.8);I.alt=fn;I.style.cssText="width:100%;height:auto;margin-top:10px;border:1px solid #c9ced8;border-radius:8px";R.appendChild(I);const N=document.createElement("p");N.className="note";N.textContent="※ダウンロードされない場合は、上のボタンを押すか、画像を長押しして保存してください。";R.appendChild(N);try{A.click()}catch(_){}R.scrollIntoView({block:"nearest"});
+ M.style.color="#0a7a3a";M.textContent="PDFを作成しました。印刷して、実印を押してお使いください。";
+ if(window.gtag)gtag("event","generate_pdf",{doc:cur,page:location.pathname});
+ if(ok.checked){const d=cur==="joto"?["車名："+V("j_maker"),"型式："+V("j_model"),"車台番号："+V("j_vin"),"原動機の型式："+V("j_eng"),"譲渡人住所："+V("j_from_addr")]:["登録番号/車台番号："+V("i_no"),"委任者氏名："+V("i_own_name"),"委任者住所："+V("i_own_addr")];
+  const fd=new FormData();fd.append("ctype","個人");fd.append("kind","書類作成（"+(cur==="joto"?"譲渡証明書":"委任状")+"）");fd.append("maker",cur==="joto"?(V("j_maker")||"書類作成"):"書類作成");fd.append("name",V("c_name"));fd.append("phone",V("c_phone"));fd.append("note","書類作成フォームより（"+location.pathname+"）\n"+d.join("\n"));fd.append("consent","1");fd.append("t",String(t0));
+  try{const r=await fetch("https://globalstock-railway-python-production.up.railway.app/api/ez/lead",{method:"POST",body:fd});const j=await r.json().catch(()=>({}));if(!r.ok||!j.ok)throw 0;M.textContent+=" 入力内容を当社へ送信しました。担当者からご連絡します。"}catch(_){M.style.color="#e3131d";M.textContent="PDFは作成できましたが、当社への送信ができませんでした。0120-888-405 までお電話ください。"}}};
+})();
+</script>
 <div class="sec prose" style="padding-top:0" id="kinyurei">
  <h3>譲渡証明書・委任状の書き方（記入例）</h3>
  <p>赤字は記入のポイントです。例の内容は架空です。車検証を見ながら、そのとおりに書いてください。</p>
